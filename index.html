@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal 1º Secundaria | Academia Birman</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        birman: {
+                            navy: '#081B38',
+                            blue: '#0F4C81',
+                            lightblue: '#1E62C4',
+                            red: '#D32F2F',
+                            brightred: '#E50914',
+                            gold: '#FFB800',
+                            slate: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Lexend', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .pulse-live {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Top Header -->
+    <header class="bg-birman-navy text-white border-b border-birman-blue/40 sticky top-0 z-50 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-birman-blue text-birman-gold flex items-center justify-center font-black text-xl border border-birman-gold/40 shadow">
+                    B
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-black tracking-tight font-heading flex items-center gap-2">
+                        <span>Academia Birman</span>
+                        <span class="bg-birman-gold text-birman-navy text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase">Portal Alumno</span>
+                    </h1>
+                    <p class="text-xs text-slate-300 font-medium">Aulas Virtuales • 1º de Secundaria</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/51977742141?text=Hola,%20necesito%20soporte%20tecnico%20para%20la%20clase%20de%201ro%20de%20Secundaria" 
+                   target="_blank" 
+                   class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span class="hidden sm:inline">Soporte WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full space-y-6">
+
+        <!-- Grade Banner & Shift Switcher -->
+        <div class="bg-gradient-to-r from-birman-navy via-birman-blue to-birman-navy text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-white/10 relative overflow-hidden">
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 bg-amber-400/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full text-xs font-extrabold uppercase">
+                        <i class="fa-solid fa-graduation-cap"></i> 1º de Secundaria
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold font-heading">
+                        Aulas Virtuales y Enlaces Directos
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
+                        Selecciona tu turno para actualizar el enlace directo de tus clases diarias de Lunes a Viernes.
+                    </p>
+                </div>
+
+                <!-- Shift Selector Pills -->
+                <div class="bg-slate-900/80 p-2 rounded-2xl border border-white/15 flex flex-col gap-1.5 min-w-[260px]">
+                    <span class="text-[11px] font-bold text-slate-400 px-2 uppercase tracking-wider">Seleccionar Tu Turno:</span>
+                    <div class="grid grid-cols-3 gap-1">
+                        <button onclick="setTurno('A')" id="btn-turno-A" class="turno-btn py-2 text-xs font-extrabold rounded-xl transition-all bg-white/10 text-white hover:bg-white/20">
+                            Turno A<br><span class="text-[10px] font-normal opacity-80">16:00 - 18:00</span>
+                        </button>
+                        <button onclick="setTurno('B')" id="btn-turno-B" class="turno-btn py-2 text-xs font-extrabold rounded-xl transition-all bg-birman-gold text-birman-navy shadow-md">
+                            Turno B<br><span class="text-[10px] font-bold opacity-90">18:15 - 20:15</span>
+                        </button>
+                        <button onclick="setTurno('C')" id="btn-turno-C" class="turno-btn py-2 text-xs font-extrabold rounded-xl transition-all bg-white/10 text-white hover:bg-white/20">
+                            Turno C<br><span class="text-[10px] font-normal opacity-80">20:30 - 22:30</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Live Access Card -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4 text-center sm:text-left">
+                <div class="relative flex-shrink-0">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-black">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <span class="pulse-live absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white"></span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 justify-center sm:justify-start">
+                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">
+                            Sala Principal Activa
+                        </span>
+                        <span id="active-turno-label" class="text-xs font-bold text-slate-500">
+                            (Turno B: 18:15 - 20:15)
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 font-heading mt-0.5">
+                        Acceso Rápido a la Clase de Hoy
+                    </h3>
+                    <p class="text-xs text-slate-500">
+                        Plataforma Zoom / Google Meet • Vínculo único para 1º de Secundaria
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                <a id="main-live-link" 
+                   href="https://zoom.us/j/1ro-secundaria-birman" 
+                   target="_blank" 
+                   class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm px-6 py-3.5 rounded-2xl shadow-lg transition-all hover:scale-[1.02]">
+                    <i class="fa-solid fa-arrow-right-to-bracket text-base"></i>
+                    <span>INGRESAR A CLASE EN VIVO</span>
+                </a>
+                <button onclick="copyClassLink()" title="Copiar Enlace" class="bg-slate-100 hover:bg-slate-200 text-slate-700 p-3.5 rounded-2xl border border-slate-200 transition-colors">
+                    <i class="fa-regular fa-copy text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Course List Section -->
+        <div class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-extrabold text-slate-900 font-heading flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-birman-blue"></i>
+                    <span>Cursos y Horario Semanal (1º Secundaria)</span>
+                </h3>
+                <span class="text-xs font-semibold text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-sm">
+                    5 Asignaturas
+                </span>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="courses-grid">
+                
+                <!-- Course 1: Aritmética (Lunes) -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1 rounded-full uppercase">
+                                LUNES
+                            </span>
+                            <span class="text-xs font-bold text-slate-400">Sesión 01</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-black">
+                                <i class="fa-solid fa-arrow-up-1-9"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-black text-slate-900 font-heading">Aritmética</h4>
+                                <p class="text-xs text-slate-500 font-medium">Números, Proporciones y Operaciones</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-xs text-slate-600 space-y-1">
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500">Horario:</span>
+                                <span class="font-extrabold text-slate-800 class-time">18:15 - 20:15 hrs</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500">Estructura:</span>
+                                <span class="font-semibold text-slate-700">10 Ejercicios + Práctica</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <a href="https://zoom.us/j/1ro-secundaria-aritmética" target="_blank" class="w-full bg-birman-navy hover:bg-birman-blue text-white text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-video text-birman-gold"></i>
+                            <span>Entrar a Aritmética</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Course 2: Razonamiento Matemático (Martes) -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-black px-3 py-1 rounded-full uppercase">
+                                MARTES
+                            </span>
+                            <span class="text-xs font-bold text-slate-400">Sesión 02</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl font-black">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-black text-slate-900 font-heading">R.M.</h4>
+                                <p class="text-xs text-slate-500 font-medium">Razonamiento Matemático & Lógica</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-xs text-slate-600 space-y-1">
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500">Horario:</span>
+                                <span class="font-extrabold text-slate-800 class-time">18:15 - 20:15 hrs</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500">Estructura:</span>
+                                <span class="font-semibold text-slate-700">10 Ejercicios + Práctica</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <a href="https://zoom.us/j/1ro-secundaria-rm" target="_blank" class="w-full bg-birman-navy hover:bg-birman-blue text-white text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-video text-birman-gold"></i>
+                            <span>Entrar a R.M.</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Course 3: Geometría (Miércoles) -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-red-100 text-red-800 text-xs font-black px-3 py-1 rounded-full uppercase">
+                                MIÉRCOLES
+                            </span>
+                            <span class="text-xs font-bold text-slate-400">Sesión 03</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-xl font-black">
+                                <i class="fa-solid fa-draw-polygon"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-black text-slate-900 font-heading">Geometría</h4>
+                                <p class="text-xs text-slate-500 font-medium">Ángulos, Triángulos y Perímetros</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-xs text-slate-600 space-y-1">
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500">Horario:</span>
+                                <span class="font-extrabold text-slate-800 class-time">18:15 - 20:15 hrs</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500">Estructura:</span>
+                                <span class="font-semibold text-slate-700">10 Ejercicios + Práctica</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <a href="https://zoom.us/j/1ro-secundaria-geometria" target="_blank" class="w-full bg-birman-navy hover:bg-birman-blue text-white text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-video text-birman-gold"></i>
+                            <span>Entrar a Geometría</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Course 4: Trigonometría (Jueves) -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-black px-3 py-1 rounded-full uppercase">
+                                JUEVES
+                            </span>
+                            <span class="text-xs font-bold text-slate-400">Sesión 04</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl font-black">
+                                <i class="fa-solid fa-compass-drafting"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-black text-slate-900 font-heading">Trigonometría</h4>
+                                <p class="text-xs text-slate-500 font-medium">Sistemas de Ángulos y Razones</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-xs text-slate-600 space-y-1">
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500">Horario:</span>
+                                <span class="font-extrabold text-slate-800 class-time">18:15 - 20:15 hrs</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500">Estructura:</span>
+                                <span class="font-semibold text-slate-700">10 Ejercicios + Práctica</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <a href="https://zoom.us/j/1ro-secundaria-trigonometria" target="_blank" class="w-full bg-birman-navy hover:bg-birman-blue text-white text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-video text-birman-gold"></i>
+                            <span>Entrar a Trigonometría</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Course 5: Álgebra (Viernes) -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-black px-3 py-1 rounded-full uppercase">
+                                VIERNES
+                            </span>
+                            <span class="text-xs font-bold text-slate-400">Sesión 05</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl font-black">
+                                <i class="fa-solid fa-square-root-variable"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-black text-slate-900 font-heading">Álgebra</h4>
+                                <p class="text-xs text-slate-500 font-medium">Leyes de Exponentes y Ecuaciones</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-xs text-slate-600 space-y-1">
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500">Horario:</span>
+                                <span class="font-extrabold text-slate-800 class-time">18:15 - 20:15 hrs</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500">Estructura:</span>
+                                <span class="font-semibold text-slate-700">10 Ejercicios + Práctica</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <a href="https://zoom.us/j/1ro-secundaria-algebra" target="_blank" class="w-full bg-birman-navy hover:bg-birman-blue text-white text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-video text-birman-gold"></i>
+                            <span>Entrar a Álgebra</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Materiales / Descargas Card -->
+                <div class="bg-gradient-to-br from-slate-900 to-birman-navy text-white rounded-3xl p-6 border border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-xl font-black border border-amber-400/30">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <h4 class="text-lg font-black text-white font-heading">Guía y Materiales PDF</h4>
+                        <p class="text-xs text-slate-300">
+                            Descarga los 24 temas resueltos y guías teóricas de 1º de Secundaria.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/51977742141?text=Hola,%20deseo%20descargar%20los%20materiales%20PDF%20de%201ro%20de%20Secundaria" 
+                       target="_blank" 
+                       class="w-full bg-amber-400 hover:bg-amber-300 text-birman-navy font-extrabold text-xs py-3 px-4 rounded-xl text-center shadow-md transition-colors block">
+                        Solicitar Materiales PDF
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Quick Guidance / Notice Box -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3 text-amber-900 text-xs sm:text-sm">
+            <i class="fa-solid fa-lightbulb text-amber-500 text-xl flex-shrink-0 mt-0.5"></i>
+            <div>
+                <strong class="font-extrabold block text-amber-950 font-heading mb-0.5">Recomendaciones para el Alumno de 1º de Secundaria:</strong>
+                <span>Conéctate 5 minutos antes de tu clase con tu cuaderno y lapicero listo. Si tienes problemas de audio o conexión, comunícate con la secretaría por WhatsApp.</span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Simple Practical Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-8">
+        <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
+            <p class="text-xs text-slate-500 font-semibold">
+                &copy; 2026 Academia Birman • Preparación Sólida en Matemáticas para 1º de Secundaria
+            </p>
+            <div class="flex items-center justify-center gap-4 text-xs font-bold text-slate-600">
+                <span>Atención: 977 742 141</span>
+                <span>•</span>
+                <span>Línea Secundaria: 945 128 877</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Copy Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl opacity-0 transition-opacity pointer-events-none z-50 flex items-center gap-2">
+        <i class="fa-solid fa-check text-emerald-400"></i>
+        <span>¡Enlace copiado al portapapeles!</span>
+    </div>
+
+    <script>
+        const timesByTurno = {
+            'A': '16:00 - 18:00 hrs',
+            'B': '18:15 - 20:15 hrs',
+            'C': '20:30 - 22:30 hrs'
+        };
+
+        function setTurno(turno) {
+            // Update active state on buttons
+            ['A', 'B', 'C'].forEach(t => {
+                const btn = document.getElementById(`btn-turno-${t}`);
+                if (t === turno) {
+                    btn.className = "turno-btn py-2 text-xs font-extrabold rounded-xl transition-all bg-birman-gold text-birman-navy shadow-md";
+                } else {
+                    btn.className = "turno-btn py-2 text-xs font-extrabold rounded-xl transition-all bg-white/10 text-white hover:bg-white/20";
+                }
+            });
+
+            // Update visible times on cards
+            const timeElements = document.querySelectorAll('.class-time');
+            timeElements.forEach(el => {
+                el.innerText = timesByTurno[turno];
+            });
+
+            // Update badge label
+            document.getElementById('active-turno-label').innerText = `(Turno ${turno}: ${timesByTurno[turno]})`;
+        }
+
+        function copyClassLink() {
+            const link = document.getElementById('main-live-link').href;
+            const tempInput = document.createElement('input');
+            tempInput.value = link;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // Toast feedback
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
